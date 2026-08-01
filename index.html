@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BiteSwift — Premium Enterprise Food Ordering Platform</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- Tailwind Configuration -->
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Plus Jakarta Sans', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              50: '#fdf4ff',
+              500: '#d946ef',
+              600: '#c026d3',
+              700: '#a21caf',
+              900: '#701a75',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Premium SaaS UI Styling -->
+  <style>
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: #080c14;
+      color: #f3f4f6;
+    }
+
+    /* Glassmorphism Surface FX */
+    .glass-nav {
+      background: rgba(13, 19, 33, 0.75);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .glass-card {
+      background: rgba(19, 27, 46, 0.5);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .glass-card:hover {
+      transform: translateY(-6px);
+      border-color: rgba(217, 70, 239, 0.3);
+      box-shadow: 0 20px 40px -15px rgba(217, 70, 239, 0.15);
+    }
+
+    .glass-pill {
+      background: rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    /* Vibrant Gradients */
+    .gradient-text {
+      background: linear-gradient(135deg, #f472b6 0%, #d946ef 50%, #8b5cf6 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .gradient-button {
+      background: linear-gradient(135deg, #d946ef 0%, #8b5cf6 100%);
+      transition: all 0.3s ease;
+    }
+
+    .gradient-button:hover {
+      opacity: 0.92;
+      box-shadow: 0 10px 25px -5px rgba(217, 70, 239, 0.4);
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-brand-500 selection:text-white min-h-screen flex flex-col justify-between">
+
+  <!-- Top Announcement Bar -->
+  <div class="bg-gradient-to-r from-brand-900 via-purple-900 to-indigo-900 text-white text-xs font-semibold py-2 px-6 text-center tracking-wide flex items-center justify-center gap-2">
+    <span class="px-2 py-0.5 rounded-full bg-brand-500/30 text-brand-300 border border-brand-500/40 text-[10px] uppercase font-bold">New</span>
+    <span>Experience Enterprise Order Fulfillment with Real-Time Tracking</span>
+  </div>
+
+  <!-- Navigation Bar -->
+  <header class="sticky top-0 z-50 glass-nav">
+    <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+      
+      <!-- Brand Logo -->
+      <a href="#" class="flex items-center gap-3 group">
+        <div class="w-11 h-11 rounded-2xl bg-gradient-to-tr from-brand-600 to-indigo-600 flex items-center justify-center shadow-lg shadow-brand-500/20 group-hover:scale-105 transition-transform">
+          <i data-lucide="utensils" class="w-5 h-5 text-white"></i>
+        </div>
+        <div>
+          <span class="text-2xl font-black text-white tracking-tight">Bite<span class="gradient-text">Swift</span></span>
+          <span class="block text-[10px] text-gray-400 font-bold tracking-widest uppercase -mt-1">Enterprise SaaS</span>
+        </div>
+      </a>
+
+      <!-- Search Input -->
+      <div class="hidden md:flex items-center gap-3 px-4 py-2 rounded-xl glass-pill w-80 border border-gray-800 focus-within:border-brand-500/50 transition-colors">
+        <i data-lucide="search" class="w-4 h-4 text-gray-400"></i>
+        <input type="text" id="search-input" onkeyup="filterMenu()" placeholder="Search dishes, drinks, pizzas..." class="bg-transparent border-none outline-none text-xs text-white placeholder-gray-500 w-full">
+      </div>
+
+      <!-- Action Buttons -->
+      <div class="flex items-center gap-4">
+        <!-- Shopping Cart Trigger Button -->
+        <button onclick="toggleCartDrawer()" class="relative p-3 rounded-xl glass-card text-gray-300 hover:text-white flex items-center gap-2">
+          <i data-lucide="shopping-bag" class="w-5 h-5"></i>
+          <span class="text-xs font-bold hidden sm:inline">Cart</span>
+          <span id="cart-badge" class="w-5 h-5 rounded-full bg-brand-500 text-white text-[10px] font-extrabold flex items-center justify-center shadow-md shadow-brand-500/50">0</span>
+        </button>
+
+        <button onclick="scrollToMenu()" class="px-5 py-2.5 rounded-xl gradient-button text-white font-bold text-xs tracking-wide shadow-lg shadow-brand-500/20">
+          Order Online
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="pt-20 pb-16 px-6 max-w-7xl mx-auto grid lg:grid-cols-2 gap-12 items-center">
+    <div>
+      <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full glass-pill text-brand-400 text-xs font-bold mb-6">
+        <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+        <span>Next-Generation Food Delivery Platform</span>
+      </div>
+
+      <h1 class="text-5xl sm:text-6xl font-black tracking-tight leading-[1.1] mb-6">
+        Gourmet Dining <br>
+        <span class="gradient-text">Delivered at Speed.</span>
+      </h1>
+
+      <p class="text-gray-400 text-base leading-relaxed mb-8 max-w-xl">
+        Order from top-tier culinary kitchens with precision tracking, instant payment options, and ultra-fast doorstep delivery.
+      </p>
+
+      <!-- Stats Grid -->
+      <div class="grid grid-cols-3 gap-4 pt-4 border-t border-gray-800/60">
+        <div>
+          <p class="text-2xl font-black text-white">25 min</p>
+          <p class="text-xs text-gray-500 font-medium">Avg Delivery Time</p>
+        </div>
+        <div>
+          <p class="text-2xl font-black text-white">100%</p>
+          <p class="text-xs text-gray-500 font-medium">Quality Assurance</p>
+        </div>
+        <div>
+          <p class="text-2xl font-black text-white">4.9 ★</p>
+          <p class="text-xs text-gray-500 font-medium">Customer Rating</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Hero Showcase Image -->
+    <div class="relative">
+      <div class="absolute -inset-1 rounded-3xl bg-gradient-to-r from-brand-500 to-purple-600 opacity-20 blur-2xl"></div>
+      <div class="relative glass-card rounded-3xl p-3">
+        <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=1000&q=80" alt="Gourmet Dish" class="w-full h-[380px] object-cover rounded-2xl">
+        
+        <!-- Floating Badge -->
+        <div class="absolute bottom-6 left-6 right-6 p-4 glass-nav rounded-2xl flex items-center justify-between border border-white/10">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center border border-emerald-500/30">
+              <i data-lucide="clock" class="w-5 h-5"></i>
+            </div>
+            <div>
+              <p class="text-xs text-gray-400 font-semibold">Active Fleet Dispatch</p>
+              <p class="text-sm font-bold text-white">34 Drivers On Road</p>
+            </div>
+          </div>
+          <span class="px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-400 text-xs font-extrabold border border-emerald-500/30">OPERATIONAL</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Popular Menu Section -->
+  <section id="menu" class="py-12 px-6 max-w-7xl mx-auto w-full">
+    <div class="flex flex-col sm:flex-row justify-between items-start sm:items-end mb-10 gap-4">
+      <div>
+        <h2 class="text-3xl font-extrabold text-white tracking-tight">Featured Menu Items</h2>
+        <p class="text-gray-400 text-xs mt-1">Handpicked culinary creations prepared fresh to order</p>
+      </div>
+
+      <!-- Category Filter Pills -->
+      <div class="flex items-center gap-2 overflow-x-auto pb-2 sm:pb-0">
+        <button onclick="filterCategory('all')" class="px-4 py-2 rounded-xl bg-brand-500 text-white text-xs font-bold shadow-md shadow-brand-500/20">All Items</button>
+        <button onclick="filterCategory('burger')" class="px-4 py-2 rounded-xl glass-card text-gray-300 hover:text-white text-xs font-bold">Burgers</button>
+        <button onclick="filterCategory('pizza')" class="px-4 py-2 rounded-xl glass-card text-gray-300 hover:text-white text-xs font-bold">Pizzas</button>
+        <button onclick="filterCategory('drinks')" class="px-4 py-2 rounded-xl glass-card text-gray-300 hover:text-white text-xs font-bold">Beverages</button>
+      </div>
+    </div>
+
+    <!-- Dynamic Menu Grid -->
+    <div id="menu-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-8">
+      <!-- Loaded dynamically via JavaScript -->
+    </div>
+  </section>
+
+  <!-- Slide-over Cart Drawer -->
+  <div id="cart-drawer" class="fixed inset-y-0 right-0 w-80 sm:w-96 glass-nav border-l border-gray-800 z-50 transform translate-x-full transition-transform duration-300 p-6 flex flex-col justify-between shadow-2xl">
+    <div>
+      <div class="flex items-center justify-between pb-4 border-b border-gray-800 mb-6">
+        <div class="flex items-center gap-2">
+          <i data-lucide="shopping-bag" class="w-5 h-5 text-brand-400"></i>
+          <h3 class="text-lg font-bold text-white">Your Order</h3>
+        </div>
+        <button onclick="toggleCartDrawer()" class="text-gray-400 hover:text-white">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <div id="cart-items" class="max-h-[60vh] overflow-y-auto space-y-4 pr-1">
+        <!-- Cart Items Render Here -->
+      </div>
+    </div>
+
+    <div class="pt-6 border-t border-gray-800">
+      <div class="flex justify-between items-center mb-6">
+        <span class="text-gray-400 text-xs font-semibold">Subtotal</span>
+        <span id="cart-total" class="text-2xl font-black text-white">$0.00</span>
+      </div>
+      <button onclick="checkout()" class="w-full py-3.5 rounded-xl gradient-button text-white font-bold text-xs tracking-wide shadow-lg shadow-brand-500/25 flex items-center justify-center gap-2">
+        <span>Complete Checkout</span>
+        <i data-lucide="arrow-right" class="w-4 h-4"></i>
+      </button>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="border-t border-gray-800/80 bg-[#060910] py-10 px-6 mt-20">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-gray-500">
+      <p>© 2026 BiteSwift Platform Inc. Designed & Developed by Anita Jeswani. All rights reserved.</p>
+      <div class="flex items-center gap-6">
+        <a href="#" class="hover:text-gray-300">Privacy Policy</a>
+        <a href="#" class="hover:text-gray-300">Terms of Service</a>
+        <a href="#" class="hover:text-gray-300">API Documentation</a>
+      </div>
+    </div>
+  </footer>
+<!-- Floating Chatbot Widget -->
+  <div class="fixed bottom-6 right-6 z-50">
+    <!-- Chat Toggle Button -->
+    <button onclick="toggleChatbot()" class="w-14 h-14 rounded-full gradient-button text-white flex items-center justify-center shadow-2xl hover:scale-110 transition-transform">
+      <i data-lucide="message-square" class="w-6 h-6"></i>
+    </button>
+
+    <!-- Chat Box Drawer -->
+    <div id="chatbot-box" class="hidden absolute bottom-16 right-0 w-80 sm:w-96 glass-nav border border-gray-800 rounded-2xl shadow-2xl p-4 flex flex-col justify-between h-[450px]">
+      
+      <!-- Chat Header -->
+      <div class="flex items-center justify-between pb-3 border-b border-gray-800">
+        <div class="flex items-center gap-2">
+          <div class="w-3 h-3 rounded-full bg-emerald-500 animate-pulse"></div>
+          <h4 class="font-bold text-sm text-white">BiteSwift AI Assistant</h4>
+        </div>
+        <button onclick="toggleChatbot()" class="text-gray-400 hover:text-white">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <!-- Chat Messages Container -->
+      <div id="chat-messages" class="flex-1 overflow-y-auto py-3 space-y-3 pr-1 text-xs">
+        <div class="bg-gray-800/80 p-3 rounded-xl max-w-[85%] text-gray-300">
+          Hello! 👋 I'm your BiteSwift Order Assistant. Ask me about our menu, prices, delivery time, or order status!
+        </div>
+      </div>
+
+      <!-- Chat Input -->
+      <div class="pt-3 border-t border-gray-800 flex items-center gap-2">
+        <input type="text" id="chat-input" onkeypress="handleChatKeyPress(event)" placeholder="Ask about menu, price, or delivery..." class="bg-gray-800 border border-gray-700 rounded-xl px-3 py-2 text-xs text-white outline-none w-full focus:border-brand-500">
+        <button onclick="sendChatMessage()" class="p-2.5 rounded-xl gradient-button text-white flex items-center justify-center">
+          <i data-lucide="send" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+    </div>
+  </div>
+ <!-- Application Logic JavaScript -->
+  <script>
+    // Expanded State Management with 12 Distinct Items
+    let allMenuItems = [
+      {
+        id: 1,
+        title: "Smokey Truffle Beef Burger",
+        category: "burger",
+        description: "Double smashed Wagyu beef patty, black truffle mayo, caramelized onions, and aged cheddar.",
+        price: 14.99,
+        image: "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=600&q=80"
+      },
+      {
+        id: 2,
+        title: "Artisanal Pepperoni Pizza",
+        category: "pizza",
+        description: "San Marzano tomato base, fresh mozzarella, spicy pepperoni, and hot honey drizzle.",
+        price: 18.50,
+        image: "https://images.unsplash.com/photo-1628840042765-356cda07504e?auto=format&fit=crop&w=600&q=80"
+      },
+      {
+        id: 3,
+        title: "Craft Dragonfruit Mocktail",
+        category: "drinks",
+        description: "Fresh red dragonfruit juice, sparkling soda, lime zest, and organic mint syrup.",
+        price: 6.50,
+        image: "https://images.unsplash.com/photo-1551024709-8f23befc6f87?auto=format&fit=crop&w=600&q=80"
+      },
+      {
+        id: 4,
+        title: "Classic Crispy Chicken Burger",
+        category: "burger",
+        description: "Crispy fried chicken breast, spicy coleslaw, pickles, and signature house sauce.",
+        price: 12.99,
+        image: "https://images.unsplash.com/photo-1625813506062-0aeb1d7a094b?auto=format&fit=crop&w=600&q=80"
+      },
+      {
+        id: 5,
+        title: "Quattro Formaggi Pizza",
+        category: "pizza",
+        description: "Rich blend of mozzarella, gorgonzola, parmesan, and creamy ricotta on sourdough crust.",
+        price: 19.00,
+        image: "https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=600&q=80"
+      },
+      {
+        id: 6,
+        title: "Iced Caramel Macchiato",
+        category: "drinks",
+        description: "Freshly pulled espresso shot with chilled milk, vanilla syrup, and rich caramel drizzle.",
+        price: 5.75,
+        image: "https://images.unsplash.com/photo-1517701550927-30cf4ba1dba5?auto=format&fit=crop&w=600&q=80"
+      },
+      {
+        id: 7,
+        title: "BBQ Bacon Smash Burger",
+        category: "burger",
+        description: "Double beef patties, crispy smoked bacon, onion rings, and tangy hickory BBQ glaze.",
+        price: 15.50,
+        image: "https://images.unsplash.com/photo-1586190848861-99aa4a171e90?auto=format&fit=crop&w=600&q=80"
+      },
+      {
+        id: 8,
+        title: "Truffle Mushroom Pizza",
+        category: "pizza",
+        description: "Wild sauteed mushrooms, garlic cream sauce, fresh thyme, and white truffle oil.",
+        price: 20.50,
+        image: "https://images.unsplash.com/photo-1574071318508-1cdbab80d002?auto=format&fit=crop&w=600&q=80"
+      },
+      {
+        id: 9,
+        title: "Fresh Mango Mint Smoothie",
+        category: "drinks",
+        description: "Blend of tropical Alphonso mangoes, Greek yogurt, chia seeds, and fresh mint.",
+        price: 6.00,
+        image: "https://images.unsplash.com/photo-1505252585461-04db1eb84625?auto=format&fit=crop&w=600&q=80"
+      },
+      {
+        id: 10,
+        title: "Avocado Swiss Veggie Burger",
+        category: "burger",
+        description: "Grilled black bean & quinoa patty, fresh avocado slices, Swiss cheese, and garlic aioli.",
+        price: 13.25,
+        image: "https://images.unsplash.com/photo-1520072959219-c595dc870360?auto=format&fit=crop&w=600&q=80"
+      },
+      {
+        id: 11,
+        title: "Spicy Italian Sausage Pizza",
+        category: "pizza",
+        description: "Herbed marinara, spicy Italian sausage chunks, roasted red peppers, and fresh basil.",
+        price: 17.99,
+        image: "https://images.unsplash.com/photo-1534308983496-4fabb1a015ee?auto=format&fit=crop&w=600&q=80"
+      },
+      {
+        id: 12,
+        title: "Sparkling Berry Lemonade",
+        category: "drinks",
+        description: "Freshly squeezed lemons with muddled blackberries, raspberries, and sparkling water.",
+        price: 5.25,
+        image: "https://images.unsplash.com/photo-1621263764928-df1444c5e859?auto=format&fit=crop&w=600&q=80"
+      }
+    ];
+
+    let cart = [];
+
+    // Initialize UI
+    document.addEventListener('DOMContentLoaded', () => {
+      lucide.createIcons();
+      renderMenu(allMenuItems);
+      fetchMenuFromAPI();
+    });
+
+    // Fetch Items from Backend PHP API
+    async function fetchMenuFromAPI() {
+      try {
+        const response = await fetch('api_get_menu.php');
+        const data = await response.json();
+
+        // Sirf tab overwrite kare jab database me kam se kam 12 items hon
+        if (data.status === 'success' && Array.isArray(data.items) && data.items.length >= 12) {
+          const apiItems = data.items.map(item => ({
+            ...item,
+            id: Number(item.id),
+            price: parseFloat(item.price)
+          }));
+          allMenuItems = apiItems;
+          renderMenu(allMenuItems);
+        }
+      } catch (err) {
+        console.log("PHP API offline, displaying fallback JS dataset.");
+      }
+    }
+
+    // Render Menu Items
+    function renderMenu(items) {
+      const container = document.getElementById('menu-grid');
+      if (!container) return;
+
+      if (items.length === 0) {
+        container.innerHTML = `<div class="col-span-3 text-center py-12 text-gray-500 text-sm">No dishes match your search criteria.</div>`;
+        return;
+      }
+
+      container.innerHTML = items.map(item => `
+        <div class="glass-card rounded-2xl overflow-hidden p-4 flex flex-col justify-between">
+          <div>
+            <div class="relative mb-4 overflow-hidden rounded-xl">
+              <img src="${item.image}" alt="${item.title}" class="w-full h-48 object-cover transform hover:scale-105 transition-transform duration-500">
+              <span class="absolute top-3 right-3 px-3 py-1 rounded-full glass-nav text-brand-300 font-extrabold text-xs border border-white/10">
+                $${parseFloat(item.price).toFixed(2)}
+              </span>
+            </div>
+            <h3 class="font-bold text-white text-lg mb-1 tracking-tight">${item.title}</h3>
+            <p class="text-gray-400 text-xs leading-relaxed line-clamp-2 mb-4">${item.description}</p>
+          </div>
+          <button onclick="addToCart(${item.id})" class="w-full py-3 rounded-xl bg-gray-800/80 hover:bg-brand-600 text-white font-bold text-xs transition-colors flex items-center justify-center gap-2 border border-gray-700/50">
+            <i data-lucide="plus" class="w-4 h-4"></i>
+            <span>Add to Cart</span>
+          </button>
+        </div>
+      `).join('');
+      lucide.createIcons();
+    }
+
+    // Filter Logic
+    function filterMenu() {
+      const query = document.getElementById('search-input').value.toLowerCase();
+      const filtered = allMenuItems.filter(i => 
+        i.title.toLowerCase().includes(query) || 
+        i.description.toLowerCase().includes(query)
+      );
+      renderMenu(filtered);
+    }
+
+    function filterCategory(cat) {
+      if (cat === 'all') {
+        renderMenu(allMenuItems);
+      } else {
+        renderMenu(allMenuItems.filter(i => i.category === cat));
+      }
+    }
+
+    // Smooth Scroll to Menu Section
+    function scrollToMenu() {
+      const menuSection = document.getElementById('menu');
+      if (menuSection) {
+        menuSection.scrollIntoView({ behavior: 'smooth' });
+      }
+    }
+
+    // Cart System
+    function addToCart(id) {
+      const numericId = Number(id);
+      const item = allMenuItems.find(i => Number(i.id) === numericId);
+      
+      if (!item) return;
+
+      const existing = cart.find(c => Number(c.id) === numericId);
+
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        cart.push({
+          id: numericId,
+          title: item.title,
+          price: parseFloat(item.price),
+          qty: 1
+        });
+      }
+
+      updateCartUI();
+    }
+
+    function updateCartUI() {
+      const badge = document.getElementById('cart-badge');
+      const cartContainer = document.getElementById('cart-items');
+      const totalEl = document.getElementById('cart-total');
+
+      const totalItems = cart.reduce((sum, i) => sum + i.qty, 0);
+      const grandTotal = cart.reduce((sum, i) => sum + (parseFloat(i.price) * i.qty), 0);
+
+      badge.innerText = totalItems;
+      totalEl.innerText = `$${grandTotal.toFixed(2)}`;
+
+      if (cart.length === 0) {
+        cartContainer.innerHTML = `<p class="text-center py-12 text-gray-500 text-xs">Your order cart is currently empty.</p>`;
+        return;
+      }
+
+      cartContainer.innerHTML = cart.map(i => `
+        <div class="flex items-center justify-between p-3 glass-card rounded-xl">
+          <div>
+            <h4 class="font-bold text-white text-xs">${i.title}</h4>
+            <p class="text-[10px] text-brand-400 font-bold">$${parseFloat(i.price).toFixed(2)} x ${i.qty}</p>
+          </div>
+          <span class="text-xs font-black text-white">$${(parseFloat(i.price) * i.qty).toFixed(2)}</span>
+        </div>
+      `).join('');
+    }
+
+    function toggleCartDrawer() {
+      document.getElementById('cart-drawer').classList.toggle('translate-x-full');
+    }
+
+    function checkout() {
+      if (cart.length === 0) {
+        alert("Please add items to your cart before checking out.");
+        return;
+      }
+      alert("Order placed successfully!");
+      cart = [];
+      updateCartUI();
+      toggleCartDrawer();
+    }
+    // Chatbot Toggle Logic
+    function toggleChatbot() {
+      document.getElementById('chatbot-box').classList.toggle('hidden');
+    }
+
+    function handleChatKeyPress(event) {
+      if (event.key === 'Enter') {
+        sendChatMessage();
+      }
+    }
+
+    // Smart Bot Logic Engine
+    function sendChatMessage() {
+      const input = document.getElementById('chat-input');
+      const container = document.getElementById('chat-messages');
+      const userText = input.value.trim();
+
+      if (!userText) return;
+
+      // 1. Render User Message
+      container.innerHTML += `
+        <div class="flex justify-end">
+          <div class="bg-brand-600 text-white p-3 rounded-xl max-w-[85%]">
+            ${userText}
+          </div>
+        </div>
+      `;
+
+      input.value = '';
+      container.scrollTop = container.scrollHeight;
+
+      // 2. Generate Automated Bot Reply
+      setTimeout(() => {
+        let botReply = getBotResponse(userText.toLowerCase());
+        container.innerHTML += `
+          <div class="flex justify-start">
+            <div class="bg-gray-800/80 text-gray-200 p-3 rounded-xl max-w-[85%]">
+              ${botReply}
+            </div>
+          </div>
+        `;
+        container.scrollTop = container.scrollHeight;
+      }, 600);
+    }
+
+    function getBotResponse(query) {
+      // Delivery & Charges Logic
+      if (query.includes('delivery') || query.includes('time') || query.includes('dc') || query.includes('charge')) {
+        return "🚚 <b>Delivery Info:</b> Delivery is <b>100% FREE</b> for all orders! Your order will be delivered hot and fresh within <b>40 minutes</b>.";
+      }
+
+      // Order Placement / Checkout Queries
+      if (query.includes('order') || query.includes('buy') || query.includes('place')) {
+        return "⚡ You can add items to your cart and click <b>'Complete Checkout'</b>. Delivery takes around <b>40 minutes with ZERO delivery charges</b>!";
+      }
+
+      // Menu / Price Search
+      if (query.includes('menu') || query.includes('items') || query.includes('dishes') || query.includes('food')) {
+        let itemsList = allMenuItems.slice(0, 5).map(i => `• ${i.title} — $${parseFloat(i.price).toFixed(2)}`).join('<br>');
+        return `🍽️ <b>Popular Menu Highlights:</b><br>${itemsList}<br><br>Check our full menu grid on the page for all 12 items!`;
+      }
+
+      // Specific Item Price Search
+      let foundItem = allMenuItems.find(i => query.includes(i.title.toLowerCase()) || query.includes(i.category.toLowerCase()));
+      if (foundItem) {
+        return `🍔 <b>${foundItem.title}</b> is available for <b>$${parseFloat(foundItem.price).toFixed(2)}</b>. Description: ${foundItem.description}`;
+      }
+
+      // Default Friendly Reply
+      return "I can help with menu details, prices, or orders! Delivery is completely <b>FREE</b> and arrives in <b>40 minutes</b>. What would you like to know?";
+    }
+  </script>
+</body>
+</html>
